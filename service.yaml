@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: polaris
+  namespace: prod
+  labels:
+    app: polaris
+spec:
+  selector:
+    app: polaris
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP
