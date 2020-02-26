@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: polaris
+  namespace: prod
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/proxy-body-size: "8m"
+spec:
+  tls:
+    - hosts:
+        - api.example.dev
+      secretName: polaris-tls
+  rules:
+    - host: api.example.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              serviceName: polaris
+              servicePort: 80
