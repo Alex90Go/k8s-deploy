@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: polaris-config
+  namespace: prod
+data:
+  config.json: |
+    {
+      "name": "polaris",
+      "addr": ":8080",
+      "log_level": "info",
+      "workers": 4
+    }
